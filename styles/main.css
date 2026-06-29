@@ -1,0 +1,243 @@
+:root {
+  --bg-1: #f4efe7;
+  --bg-2: #d6e6f2;
+  --accent: #1f6f8b;
+  --accent-2: #ef8354;
+  --ink: #1e2933;
+  --panel: rgba(255, 255, 255, 0.88);
+  --line: rgba(30, 41, 51, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 10% 10%, #fffdf8 0%, transparent 35%),
+    radial-gradient(circle at 90% 20%, #d7edf7 0%, transparent 40%),
+    linear-gradient(130deg, var(--bg-1), var(--bg-2));
+  overflow: hidden;
+}
+
+#app-layout {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+#game-container {
+  width: 100%;
+  height: 100vh;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f9f6ef 0%, #f0f5f8 100%);
+  box-shadow: none;
+}
+
+#game-container canvas {
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+#hud-container {
+  height: 100vh;
+  padding: 0.85rem 0.8rem;
+  border-left: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.95), rgba(223, 236, 243, 0.95));
+  overflow-y: auto;
+}
+
+.external-hud-panel {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 0.85rem;
+}
+
+.sidebar-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.sidebar-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.sidebar-image-panel {
+  padding: 0.7rem;
+}
+
+.sidebar-figure-large {
+  padding: 0.2rem;
+  border: none;
+  background: transparent;
+}
+
+.sidebar-figure-large img {
+  width: 100%;
+  max-width: 100%;
+}
+
+.external-hud-panel h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.2rem;
+}
+
+.external-hud-panel p {
+  margin: 0.3rem 0;
+  line-height: 1.35;
+}
+
+.formula-card {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.formula-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+}
+
+.formula-card p {
+  margin: 0.24rem 0;
+  font-size: 0.86rem;
+}
+
+.level-formula-image {
+  margin: 0.55rem 0 0.7rem;
+  padding: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.76);
+}
+
+.level-formula-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sidebar-tip {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.external-hud-panel {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.external-hud-panel h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.external-hud-panel p {
+  margin: 0.28rem 0;
+  line-height: 1.35;
+}
+
+.formula-values {
+  margin: 0.5rem 0;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.formula-values ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1rem;
+}
+
+.formula-values li {
+  margin: 0.15rem 0;
+}
+
+.hud-control-row {
+  margin-top: 0.6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+}
+
+.hud-control-row input {
+  width: 100%;
+  border: 1px solid rgba(30, 41, 51, 0.35);
+  border-radius: 6px;
+  padding: 0.45rem 0.5rem;
+  font-size: 0.95rem;
+}
+
+.hud-button {
+  border: none;
+  border-radius: 7px;
+  padding: 0.45rem 0.7rem;
+  color: #fff;
+  background: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.hud-button.secondary {
+  background: #4e6e81;
+}
+
+.hud-button.warm {
+  background: var(--accent-2);
+}
+
+.status-line {
+  margin-top: 0.55rem;
+  min-height: 1.2rem;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  #app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  #game-container {
+    height: min(72vh, 72dvh);
+  }
+
+  #hud-container {
+    height: auto;
+    max-height: min(28vh, 28dvh);
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 0.6rem;
+  }
+
+  .external-hud-panel {
+    font-size: 0.82rem;
+  }
+
+  .sidebar-image-panel {
+    padding: 0.45rem;
+  }
+
+  .level-formula-image {
+    margin: 0.45rem 0 0.6rem;
+  }
+}
